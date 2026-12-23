@@ -244,18 +244,11 @@
       return "flat";
     }
     function draw() {
-      let base = rows.filter(inQuickList);
-      if (state.quick === "total") {
-        base = [...base].sort((a, b) => {
-          const ah = a.content_heat === null ? -Infinity : Number(a.content_heat);
-          const bh = b.content_heat === null ? -Infinity : Number(b.content_heat);
-          return bh - ah || a.external_order - b.external_order;
-        });
-      } else if (state.quick === "old") {
-        base = [...base].sort((a, b) => (a.old_rank ?? 1e9) - (b.old_rank ?? 1e9));
-      } else if (state.quick === "quality") {
-        base = [...base].sort((a, b) => (a.quality_rank ?? 1e9) - (b.quality_rank ?? 1e9));
-      }
+      const base = rows.filter(inQuickList).sort((a, b) => {
+        const ah = a.content_heat === null ? -Infinity : Number(a.content_heat);
+        const bh = b.content_heat === null ? -Infinity : Number(b.content_heat);
+        return bh - ah || a.external_order - b.external_order;
+      });
       const ranked = base.map((row, index) => ({...row, display_order: index + 1}));
       const list = ranked.filter(visible);
       document.getElementById("countLabel").textContent = `共 ${list.length} 部`;
